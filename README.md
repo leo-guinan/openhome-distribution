@@ -43,18 +43,34 @@ aiforlancaster.com (content) → Lead list (research) → Outbound AI call (demo
 
 ## Quick Start
 
-1. Read `docs/01-overview.md` for the full business model
-2. Check `docs/02-business-types.md` to map guides to configs
-3. Run `scripts/calling-agent.py` to start outbound outreach
-4. Review `pitch/brady-email.md` for the OpenHome partnership pitch
+1. Read `docs/07-book-distribution.md` — start here, this is the immediate play
+2. Read `pitch/brady-email.md` — the email to Brady asking for book sponsorship
+3. Read `docs/01-overview.md` for the full business model
+4. Check `docs/02-business-types.md` to map guides to configs
+5. Run `scripts/calling-agent.py` to start outbound outreach
+
+## Immediate Play: Physical Book Distribution
+
+Before the hardware arrives, get 200 printed copies of the AI for Lancaster
+book into local businesses. Every copy has a QR code on the back leading to
+a demo request page. The book is the funnel. The speaker is the product.
+
+See `docs/07-book-distribution.md` for the full distribution plan.
 
 ## Status
 
 - [x] Lancaster, Ohio lead research (90+ businesses mapped)
 - [x] Business type → guide → ability mapping
 - [x] Calling agent script
+- [x] Book distribution strategy + drop locations
+- [x] Email to Brady drafted (book sponsorship ask)
+- [ ] Brady responds to email
+- [ ] Back cover mockup created
+- [ ] Print order placed (200 copies)
+- [ ] Books distributed to Lancaster businesses
+- [ ] QR landing page live (aiforlancaster.com/demo)
 - [ ] Dev kit arrival (mid-late April 2026)
 - [ ] First 3 ability configs built
-- [ ] First 10 outbound calls
+- [ ] First demo from book QR scan
 - [ ] First paying customer
 - [ ] OpenHome partnership confirmed
