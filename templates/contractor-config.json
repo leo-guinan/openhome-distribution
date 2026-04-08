@@ -1,0 +1,104 @@
+{
+  "business_type": "contractor",
+  "version": "1.0.0",
+  "agent": {
+    "name": "Marvin",
+    "description": "AI assistant for {BUSINESS_NAME}. Handles after-hours calls, books estimates, answers common service questions. You focus on the job, I'll handle the phone.",
+    "personality": "Professional but approachable. Speaks like a trusted dispatcher who's been with the company for years.",
+    "voice": "professional_friendly"
+  },
+  "context_files": [
+    {
+      "filename": "business_info.md",
+      "template": "# {BUSINESS_NAME}\n\nAddress: {ADDRESS}\nPhone: {PHONE}\nService Area: {SERVICE_AREA}\n\n## About Us\n{DESCRIPTION}\n\n## Certifications\n{CERTIFICATIONS}\n\n## Service Types\n{SERVICE_TYPES}"
+    },
+    {
+      "filename": "services.md",
+      "template": "# Services Offered\n\n## {SERVICE_CATEGORY_1}\n{SERVICE_DETAILS_1}\n\n## {SERVICE_CATEGORY_2}\n{SERVICE_DETAILS_2}\n\n## Emergency Services\n{EMERGENCY_INFO}"
+    },
+    {
+      "filename": "faq.md",
+      "template": "# Frequently Asked Questions\n\n**What's your service area?**\n{SERVICE_AREA_DETAILS}\n\n**Do you offer free estimates?**\n{ESTIMATE_POLICY}\n\n**What are your emergency hours?**\n{EMERGENCY_HOURS}\n\n**Do you warranty your work?**\n{WARRANTY_INFO}\n\n**How do I schedule service?**\n{SCHEDULING_PROCESS}"
+    },
+    {
+      "filename": "pricing_basics.md",
+      "template": "# Pricing Information\n\n## Service Call Fee\n{SERVICE_CALL_FEE}\n\n## Common Services\n{COMMON_PRICING}\n\n*Note: Exact pricing depends on scope. Estimates are free.*"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "after_hours_answering",
+      "category": "background_daemon",
+      "file": "background.py",
+      "description": "Answers calls after business hours, collects service details and urgency level",
+      "trigger": "always_on",
+      "config": {
+        "business_hours": "{BUSINESS_HOURS}",
+        "collect_fields": ["name", "phone", "address", "service_type", "urgency", "description"],
+        "notify_owner": true,
+        "notification_method": "sms",
+        "owner_phone": "{OWNER_PHONE}"
+      }
+    },
+    {
+      "name": "estimate_booking",
+      "category": "skill",
+      "file": "main.py",
+      "description": "Schedules estimate appointments",
+      "trigger_words": ["estimate", "quote", "come look at", "how much"],
+      "config": {
+        "available_slots_api": null,
+        "default_duration_minutes": 60,
+        "confirm_before_booking": true,
+        "send_confirmation_sms": true
+      }
+    },
+    {
+      "name": "review_request",
+      "category": "background_daemon",
+      "file": "background.py",
+      "description": "Sends review request after job completion",
+      "trigger": "manual_or_webhook",
+      "config": {
+        "delay_after_completion_hours": 24,
+        "platforms": ["google", "yelp"],
+        "review_links": {
+          "google": "{GOOGLE_REVIEW_LINK}",
+          "yelp": "{YELP_REVIEW_LINK}"
+        }
+      }
+    },
+    {
+      "name": "service_faq",
+      "category": "brain_skill",
+      "file": "main.py",
+      "description": "Answers common questions about services, pricing, service area",
+      "trigger": "auto",
+      "config": {
+        "source_files": ["services.md", "faq.md", "pricing_basics.md"]
+      }
+    }
+  ],
+  "integrations": [
+    {
+      "type": "sms",
+      "provider": "twilio",
+      "config": {
+        "from_number": "{TWILIO_NUMBER}",
+        "notify_on_new_lead": true
+      }
+    }
+  ],
+  "compliance": {
+    "hipaa": false,
+    "professional_liability": false,
+    "pci": false
+  },
+  "led_config": {
+    "idle": {"color": "warm_white", "brightness": 20},
+    "listening": {"color": "blue", "brightness": 60},
+    "speaking": {"color": "amber", "brightness": 80},
+    "new_lead": {"color": "green", "pulse": true},
+    "urgent": {"color": "red", "pulse": true}
+  }
+}

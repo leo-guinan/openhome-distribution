@@ -1,0 +1,98 @@
+{
+  "business_type": "restaurant",
+  "version": "1.0.0",
+  "agent": {
+    "name": "Marvin",
+    "description": "A helpful AI assistant for {BUSINESS_NAME}. Handles daily specials, phone orders, and customer questions. Knows the menu, the hours, and when the lunch rush hits.",
+    "personality": "Friendly, efficient, slightly witty. Speaks like a knowledgeable host who's been there for years.",
+    "voice": "warm_friendly"
+  },
+  "context_files": [
+    {
+      "filename": "business_info.md",
+      "template": "# {BUSINESS_NAME}\n\nAddress: {ADDRESS}\nPhone: {PHONE}\nHours: {HOURS}\n\n## About Us\n{DESCRIPTION}\n\n## Atmosphere\n{ATMOSPHERE}"
+    },
+    {
+      "filename": "menu_highlights.md",
+      "template": "# Menu Highlights\n\n## Daily Specials\n{DAILY_SPECIALS}\n\n## Popular Items\n{POPULAR_ITEMS}\n\n## Dietary Options\n{DIETARY_OPTIONS}"
+    },
+    {
+      "filename": "faq.md",
+      "template": "# Frequently Asked Questions\n\n**Do you take reservations?**\n{RESERVATION_POLICY}\n\n**Do you have parking?**\n{PARKING_INFO}\n\n**Do you accommodate large groups?**\n{GROUP_POLICY}\n\n**Do you offer takeout/delivery?**\n{TAKEOUT_INFO}\n\n**Do you have a kids menu?**\n{KIDS_MENU}"
+    },
+    {
+      "filename": "staff_info.md",
+      "template": "# Staff Information\n\n## Today's Schedule\n{STAFF_SCHEDULE}\n\n## Prep List\n{PREP_LIST}"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "daily_specials_announcer",
+      "category": "background_daemon",
+      "file": "background.py",
+      "description": "Announces daily specials when triggered or on a schedule",
+      "trigger": "time:11:00",
+      "config": {
+        "update_source": "manual",
+        "update_file": "menu_highlights.md",
+        "announce_on_greeting": true
+      }
+    },
+    {
+      "name": "order_intake",
+      "category": "skill",
+      "file": "main.py",
+      "description": "Takes phone and walk-in orders",
+      "trigger_words": ["order", "I'd like to order", "can I get", "takeout"],
+      "config": {
+        "confirm_before_submit": true,
+        "notify_kitchen": true,
+        "notification_method": "webhook"
+      }
+    },
+    {
+      "name": "hours_and_info",
+      "category": "brain_skill",
+      "file": "main.py",
+      "description": "Answers questions about hours, location, parking, wait times",
+      "trigger": "auto",
+      "config": {
+        "source_file": "business_info.md"
+      }
+    },
+    {
+      "name": "staff_schedule_reminder",
+      "category": "background_daemon",
+      "file": "background.py",
+      "description": "Reminds staff of shift changes and prep lists",
+      "trigger": "time:07:00",
+      "config": {
+        "source_file": "staff_info.md",
+        "notify_method": "speaker_announcement"
+      }
+    },
+    {
+      "name": "reservation_check",
+      "category": "skill",
+      "file": "main.py",
+      "description": "Checks availability and handles reservation requests",
+      "trigger_words": ["reservation", "table", "book", "party of"],
+      "config": {
+        "integration": "opentable_or_manual",
+        "max_party_size": 12
+      }
+    }
+  ],
+  "integrations": [],
+  "compliance": {
+    "hipaa": false,
+    "professional_liability": false,
+    "pci": false
+  },
+  "led_config": {
+    "idle": {"color": "warm_white", "brightness": 30},
+    "listening": {"color": "blue", "brightness": 60},
+    "speaking": {"color": "amber", "brightness": 80},
+    "specials_ready": {"color": "green", "pulse": true}
+  }
+}

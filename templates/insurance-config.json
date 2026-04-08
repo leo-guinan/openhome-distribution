@@ -1,0 +1,88 @@
+{
+  "business_type": "insurance_agent",
+  "version": "1.0.0",
+  "agent": {
+    "name": "Marvin",
+    "description": "AI assistant for {BUSINESS_NAME}. Answers common policy questions, handles claims intake, and books appointments. Licensed agents handle the rest.",
+    "personality": "Professional, reassuring, knowledgeable. Speaks like a trusted office manager who knows every client by name.",
+    "voice": "professional_warm"
+  },
+  "context_files": [
+    {
+      "filename": "business_info.md",
+      "template": "# {BUSINESS_NAME}\n\nAddress: {ADDRESS}\nPhone: {PHONE}\n\n## About Us\n{DESCRIPTION}\n\n## Carriers\n{CARRIERS}\n\n## Products\n{PRODUCTS}"
+    },
+    {
+      "filename": "policy_faq.md",
+      "template": "# Common Policy Questions\n\n**How do I file a claim?**\nCall us at {PHONE} or I can start the intake process right now.\n\n**How do I make a payment?**\n{PAYMENT_OPTIONS}\n\n**How do I add a driver/vehicle?**\n{ADD_DRIVER_PROCESS}\n\n**What does my policy cover?**\nI can connect you with an agent for specific coverage questions.\n\n**How do I get proof of insurance?**\n{PROOF_OF_INSURANCE_PROCESS}"
+    },
+    {
+      "filename": "claims_process.md",
+      "template": "# Claims Process\n\n## What to Do After an Incident\n1. Ensure safety first\n2. Document everything (photos, notes)\n3. Contact us: {PHONE}\n4. We'll guide you through the next steps\n\n## Information We Need\n- Date and time of incident\n- Description of what happened\n- Photos if available\n- Other parties involved\n- Police report number (if applicable)"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "policy_faq",
+      "category": "brain_skill",
+      "file": "main.py",
+      "description": "Answers common policy questions, routes complex ones to agent",
+      "trigger": "auto",
+      "config": {
+        "source_file": "policy_faq.md",
+        "escalation_threshold": "complex_or_coverage_specific",
+        "escalation_action": "transfer_to_agent"
+      }
+    },
+    {
+      "name": "renewal_reminder",
+      "category": "background_daemon",
+      "file": "background.py",
+      "description": "Reminds clients of upcoming policy renewals",
+      "trigger": "schedule",
+      "config": {
+        "reminder_days_before": [30, 14, 7],
+        "method": "phone_or_sms",
+        "include_agent_contact": true
+      }
+    },
+    {
+      "name": "claims_intake",
+      "category": "skill",
+      "file": "main.py",
+      "description": "Collects initial claim information",
+      "trigger_words": ["claim", "accident", "file a claim", "incident", "damage"],
+      "config": {
+        "collect_fields": ["policyholder_name", "date_of_incident", "description", "other_parties", "police_report"],
+        "create_record": true,
+        "notify_agent": true,
+        "do_not_provide_legal_advice": true
+      }
+    },
+    {
+      "name": "appointment_booking",
+      "category": "skill",
+      "file": "main.py",
+      "description": "Books policy review appointments",
+      "trigger_words": ["appointment", "schedule", "meet with", "review my policy"],
+      "config": {
+        "available_hours": "{BUSINESS_HOURS}",
+        "confirm_before_booking": true,
+        "send_confirmation": true
+      }
+    }
+  ],
+  "integrations": [],
+  "compliance": {
+    "hipaa": false,
+    "professional_liability": true,
+    "pci": false,
+    "notes": "Must not provide coverage advice. Must not quote specific rates. Route all coverage/rate questions to licensed agent."
+  },
+  "led_config": {
+    "idle": {"color": "warm_white", "brightness": 30},
+    "listening": {"color": "blue", "brightness": 60},
+    "speaking": {"color": "amber", "brightness": 80},
+    "renewal_due": {"color": "yellow", "pulse": true}
+  }
+}
